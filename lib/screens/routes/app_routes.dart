@@ -3,10 +3,9 @@ import 'package:get/get.dart';
 import '../admins/admin_dashboard.dart';
 import '../authentication/login.dart';
 import '../authentication/register.dart';
+import '../customer/new.dart';
 import 'auth_middleware.dart';
 import 'splash_screen.dart';
-// TODO: partner ki customer screen ka import (lib/screens/customer/new.dart)
-// import '../customer/new.dart';
 
 class AppRoutes {
   static const String splash = '/splash';
@@ -19,17 +18,17 @@ class AppRoutes {
     GetPage(name: splash, page: () => const SplashScreen()),
     GetPage(name: login, page: () => const LoginScreen()),
     GetPage(name: register, page: () => const RegisterScreen()),
-    // Sirf admin
+    // Sirf admin (admin@gmail.com)
     GetPage(
       name: adminDashboard,
       page: () => const AdminDashboard(),
       middlewares: [AdminMiddleware()],
     ),
-    // TODO: partner ki screen ka class name likh kar uncomment karein
-    // GetPage(
-    //   name: userHome,
-    //   page: () => const YourCustomerScreen(),
-    //   middlewares: [AuthMiddleware()],
-    // ),
+    // Customer / user (user@gmail.com) - koi bhi logged-in user
+    GetPage(
+      name: userHome,
+      page: () => const CustomerDashboard(),
+      middlewares: [AuthMiddleware()],
+    ),
   ];
 }
